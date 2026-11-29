@@ -39,6 +39,7 @@
 
 html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
 body { background: var(--cream); color: var(--ink); font-family: "Be Vietnam Pro", system-ui, sans-serif; }
+.favorites-page-main { padding-top: 7rem; }
 .font-display { font-family: "Playfair Display", Georgia, serif; }
 [hidden] { display: none !important; }
 :focus-visible { outline: 3px solid var(--ochre); outline-offset: 2px; }
