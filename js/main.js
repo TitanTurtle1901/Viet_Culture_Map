@@ -399,28 +399,24 @@
     if (!$host.length) { return; }
     $host.html(
       '<footer class="site-footer text-cream-200 mt-20">' +
-        '<div class="max-w-7xl mx-auto px-4 sm:px-6 py-12 grid gap-10 md:grid-cols-2 lg:grid-cols-4">' +
-          '<div>' +
+        '<div class="site-footer-grid max-w-7xl mx-auto px-4 sm:px-6 py-12">' +
+          '<div class="site-footer-brand">' +
             '<div class="flex items-center gap-2.5 mb-3"><img src="assets/icons/vietnam-silhouette.svg" alt="" class="h-10 w-auto">' +
             '<span class="font-display font-bold text-xl text-white">Viet Culture Map</span></div>' +
             '<p class="text-sm leading-relaxed opacity-90">Nền tảng bản đồ tương tác giúp khám phá văn hóa, lịch sử, ẩm thực và di sản của 34 đơn vị hành chính cấp tỉnh, kế thừa giá trị của mọi đơn vị tiền thân.</p>' +
           '</div>' +
-          '<div><h2 class="font-semibold text-white mb-3">Điều hướng</h2><ul class="space-y-2 text-sm">' +
+          '<div class="site-footer-nav"><h2 class="font-semibold text-white mb-3">Điều hướng</h2><ul class="space-y-2 text-sm">' +
             '<li><a class="hover:text-ochre-400" href="index.html">Trang chủ</a></li>' +
             '<li><a class="hover:text-ochre-400" href="explore.html">Khám phá</a></li>' +
             '<li><a class="hover:text-ochre-400" href="favorites.html">Địa phương đã lưu</a></li>' +
             '<li><a class="hover:text-ochre-400" href="index.html#ban-do">Bản đồ</a></li>' +
             '<li><a class="hover:text-ochre-400" href="about.html">Giới thiệu</a></li>' +
             '<li><a class="hover:text-ochre-400" href="login.html">Đăng nhập / Đăng ký</a></li></ul></div>' +
-          '<div><h2 class="font-semibold text-white mb-3">Nguồn dữ liệu</h2><ul class="space-y-2 text-sm">' +
+          '<div class="site-footer-sources"><h2 class="font-semibold text-white mb-3">Nguồn dữ liệu</h2><ul class="space-y-2 text-sm leading-relaxed">' +
             '<li>Hồ sơ nội dung: <a class="underline hover:text-ochre-400" href="data/sources.json" target="_blank" rel="noopener">354 nguồn tham khảo</a> (Nghị quyết 202/2025/QH15, Cục Thống kê, cổng thông tin địa phương…)</li>' +
             '<li>Ranh giới hành chính: <a class="underline hover:text-ochre-400" href="https://github.com/nguyenduy1133/Free-GIS-Data" target="_blank" rel="noopener">Free-GIS-Data (Nguyễn Duy Liêm)</a>, đã làm mịn đường biên.</li>' +
-            '<li>Ảnh: chưa dùng ảnh chưa xác minh giấy phép.</li></ul></div>' +
-          '<div><h2 class="font-semibold text-white mb-3">Liên hệ</h2>' +
-            '<p class="text-sm opacity-90" id="footer-contact">Kênh liên hệ chưa được cấu hình cho bản này.</p>' +
-            '<p class="text-xs opacity-70 mt-3">Đăng nhập/đăng ký, yêu thích và bình luận hiện là bản mô phỏng trên trình duyệt, chưa đồng bộ qua máy chủ.</p></div>' +
+            '<li>Ảnh: Nguồn Internet.</li></ul></div>' +
         '</div>' +
-        '<div class="border-t border-white/10"><p class="max-w-7xl mx-auto px-4 sm:px-6 py-5 text-xs opacity-70">© ' + new Date().getFullYear() + ' Viet Culture Map. Nội dung hồ sơ ở trạng thái “cần rà soát” cho đến khi được xác minh; xem ghi chú dữ liệu trong từng trang địa phương.</p></div>' +
       '</footer>'
     );
   }

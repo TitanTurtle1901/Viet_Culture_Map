@@ -122,7 +122,7 @@ Hồ sơ lấy từ file `viet-culture-map-34-provinces.json` do Hoang Nhat cung
 - **Ảnh:** cả 34 thẻ địa phương dùng ảnh bìa thật (`summary.image.file` trong `data/provinces/index.json`, hiển thị `object-fit: cover`). Ảnh có file đều ghi
   `permissionStatus: verified` (người biên soạn xác nhận quyền sử dụng, dự án phi lợi nhuận); đối tượng ảnh gồm `file`, `alt`, `permissionStatus`. 6 mục chưa có file ảnh giữ `unverified`. Nếu một địa phương chưa có `image.file` hoặc ảnh tải lỗi, giao diện hiện ảnh giữ chỗ
   (nền theo miền + biểu tượng, ghi \"Chưa có ảnh bìa\"), không dùng mảnh bản đồ địa giới.
-- **Tagline** và **thông tin liên hệ** chưa có trong dữ liệu nên không được bịa; banner hiển thị loại đơn vị, vùng và đơn vị tiền thân; footer ghi chưa cấu hình kênh liên hệ.
+- **Tagline** và **thông tin liên hệ** chưa có trong dữ liệu nên không được bịa; banner hiển thị loại đơn vị, vùng và đơn vị tiền thân; footer hiện có phần giới thiệu, điều hướng và nguồn dữ liệu nhưng chưa có kênh liên hệ.
 - **Đăng nhập/đăng ký, yêu thích và bình luận hiện là bản mô phỏng trên trình duyệt.** Tài khoản dùng localStorage; yêu thích lưu riêng theo tên đăng nhập; bình luận lưu trên trình duyệt hiện tại và có thể xóa bình luận của mình. Dữ liệu không đồng bộ giữa thiết bị/người dùng trên các trình duyệt khác và chưa có máy chủ, xác thực thật hay công cụ kiểm duyệt. Không nhập thông tin riêng tư vào bình luận. Muốn mở cho nhiều người dùng thật, cần thay bằng dịch vụ xác thực/cơ sở dữ liệu và chính sách phân quyền phía máy chủ.
 - Ranh giới giữa các tỉnh nhỏ ở đồng bằng Bắc Bộ khó chạm trên điện thoại; dùng nút +/− hoặc danh sách bên phải.
 - Đã kiểm thử logic bằng môi trường giả lập (jsdom) cho cả 4 trang; **chưa kiểm tra thị giác trên trình duyệt thật** (bố cục Tailwind, popup sát mép, cảm ứng thật). Nên duyệt thủ công trên desktop và điện thoại.
@@ -137,6 +137,13 @@ Mọi trang (`index`, `explore`, `favorites`, `about`, `login`) dùng **một** 
 - **Thêm ảnh nền:** thêm một mục vào `images` trong `data/background-images.json` (`id`, `src` tính từ gốc website, `alt`, `focus` = vị trí cắt ảnh, `active`). Chỉ dùng ảnh đã xác minh quyền sử dụng; nên dùng WebP/JPEG ≤ ~300 KB, rộng ~1600 px (`tools/optimize_images.py`). Hiện danh sách dùng lại 8 ảnh bìa tỉnh đã có (không thêm ảnh mới). Tắt ảnh: `"active": false`. Kiểm tra đường dẫn: `python tools/check_images.py`.
 - **Đổi thời gian:** `intervalMs` (mặc định 9000 ms, tối thiểu 3000) và `fadeMs` (mặc định 1600 ms) trong cùng file JSON.
 - **Panel:** thêm class `vcm-panel` cho khối nội dung; tiêu đề đặt trực tiếp trên nền dùng class `on-bg`. Biến `--panel-bg`, `--panel-radius` ở đầu `css/style.css`.
+
+## Giao diện: Footer dùng chung
+
+Mỗi trang có `<div id="site-footer"></div>`. `renderFooter()` trong `js/main.js` dựng footer dùng chung gồm phần giới thiệu dự án, điều hướng và nguồn dữ liệu; nội dung chưa có kênh liên hệ.
+
+- Bố cục trong `css/style.css` dùng `.site-footer-grid`: một cột trên điện thoại; hai cột trên tablet, trong đó phần nguồn dữ liệu trải hết hàng; ba cột có tỉ lệ riêng trên desktop.
+- Footer dùng nền chung của trang và có đường viền mảnh phía trên.
 
 ## Giao diện: Glassmorphism và Reveal animation
 
