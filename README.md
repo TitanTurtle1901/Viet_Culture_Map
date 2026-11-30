@@ -1,5 +1,7 @@
 # Viet Culture Map – Bản đồ văn hóa Việt Nam
 
+🌐 **Xem website:** [Viet Culture Map](https://vietculturemap-7aff.vercel.app)
+
 Website tĩnh (HTML5, CSS3, JavaScript thuần, jQuery 3.7.1 đặt sẵn trong `js/vendor/`, Tailwind CSS đã biên dịch sẵn thành `css/tailwind.css`) với bản đồ SVG tương tác 34 tỉnh/thành phố.
 Luồng chính: **bản đồ 34 đơn vị → hover → thông tin nhanh → click → hồ sơ đầy đủ.**
 
