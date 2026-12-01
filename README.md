@@ -153,7 +153,7 @@ Chỉ là lớp hiệu ứng trong `css/style.css` (và một đoạn nhỏ tron
 
 **Glassmorphism** (nền bán trong suốt + `backdrop-filter: blur()`), áp dụng cho trang Giới thiệu (thẻ tính năng, khối "Một địa phương, nhiều tầng di sản", CTA) và khối cùng tên ở trang chủ:
 
-- Class dùng lại được: `.glass-light` (thẻ sáng, trong và mờ hơn) và `.glass-dark` (khối xanh đậm).
+- Kiểu kính sáng áp dụng cho `.ab-feature` và `.ab-cta`; `.glass-dark` dùng cho các khối nền xanh đậm.
 - Biến ở đầu `css/style.css`: `--glass-light-bg`, `--glass-light-blur`, `--glass-dark-bg`, `--glass-blur`, `--glass-light-border`, `--glass-dark-border`, `--glass-dark-inner-bg`, `--glass-shadow`. Muốn mờ hơn: tăng `*-blur` hoặc giảm độ đặc (số cuối của `rgba`).
 - Trình duyệt không hỗ trợ `backdrop-filter` tự chuyển sang nền đặc hơn để chữ vẫn dễ đọc. Chữ phụ trong thẻ sáng được làm đậm để giữ độ tương phản.
 - Thẻ lồng trong khối kính (ví dụ thẻ 34/63/240/175) không blur riêng vì blur lồng nhau không có tác dụng.
@@ -161,7 +161,7 @@ Chỉ là lớp hiệu ứng trong `css/style.css` (và một đoạn nhỏ tron
 **Reveal animation** (mờ dần + trượt nhẹ khi cuộn tới), dùng một IntersectionObserver chung trong `js/main.js`:
 
 - Thêm class `reveal` vào phần tử là đủ. Biến thể: `reveal-fade` (chỉ mờ dần), `reveal-scale` (mờ dần + phóng 0.98 → 1, dùng cho khung bản đồ SVG).
-- Hiện lần lượt (stagger): `reveal-d1` … `reveal-d4` (80–320 ms). Lưới thẻ ở trang Giới thiệu tự có stagger.
+- Hiện lần lượt (stagger): `reveal-d1` … `reveal-d3` (80–240 ms). Lưới thẻ ở trang Giới thiệu tự có stagger.
 - Biến: `--reveal-duration`, `--reveal-ease`, `--reveal-distance`.
 - Chỉ dùng `opacity` và `transform` nên không gây layout shift; sau khi hiện xong `transform` trả về `none`, không ảnh hưởng zoom/click bản đồ.
 - `prefers-reduced-motion: reduce` → tắt hiệu ứng, nội dung hiện ngay. Trình duyệt tắt JavaScript (`@media (scripting: none)`) cũng hiện đủ nội dung.

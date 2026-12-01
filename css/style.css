@@ -182,8 +182,6 @@ body { background: var(--cream); color: var(--ink); font-family: "Be Vietnam Pro
 .thumb .thumb-icon { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: rgba(20, 58, 75, .45); }
 .thumb .thumb-icon svg { width: 34%; height: auto; max-width: 64px; }
 
-.line-clamp-2-safe { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-
 /* ---------- Trang chi tiết: ảnh tỉnh phủ TOÀN TRANG ----------
    .detail-page-bg nằm trong #global-background (position: fixed) – ảnh = summary.image.file của tỉnh (index.json), gán bằng detail.js.
    Trang này KHÔNG chạy slideshow chung. Ảnh thiếu/lỗi/chưa xác minh quyền -> giữ gradient dự phòng của #global-background. */
@@ -333,11 +331,10 @@ body.modal-open { overflow: hidden; }
 /* Biến thể: chỉ mờ dần (không trượt) / mờ dần + phóng nhẹ 0.98 → 1 (dùng cho khung bản đồ SVG) */
 .reveal.reveal-fade { transform: none; }
 .reveal.reveal-scale { transform: scale(.98); }
-/* Độ trễ lần lượt (stagger) – dùng như .reveal-d1 … .reveal-d4 */
+/* Độ trễ lần lượt (stagger) */
 .reveal-d1 { --reveal-delay: 80ms; }
 .reveal-d2 { --reveal-delay: 160ms; }
 .reveal-d3 { --reveal-delay: 240ms; }
-.reveal-d4 { --reveal-delay: 320ms; }
 /* Stagger tự động cho các lưới ở trang Giới thiệu (:where giữ độ ưu tiên thấp) */
 :where(.ab-grid3, .ab-principles) > .reveal:nth-child(2) { --reveal-delay: 90ms; }
 :where(.ab-grid3, .ab-principles) > .reveal:nth-child(3) { --reveal-delay: 180ms; }
@@ -441,19 +438,6 @@ body.modal-open { overflow: hidden; }
 .ab-principle h3 { font-size: 1.2rem; margin-bottom: 4px; }
 .ab-principle p { color: var(--ab-muted); font-size: .96rem; }
 
-/* Nhóm tác giả */
-.ab-team { display: grid; grid-template-columns: repeat(6, 1fr); gap: 22px; }
-/* Hàng 1: 3 thẻ; hàng 2: 2 thẻ căn giữa */
-.ab-member { grid-column: span 2; }
-.ab-member:nth-child(4) { grid-column: 2 / span 2; }
-.ab-member:nth-child(5) { grid-column: 4 / span 2; }
-.ab-member { background: #fff; border-radius: var(--ab-radius); padding: 30px 20px; text-align: center; box-shadow: 0 6px 22px rgba(15, 45, 61, .07); }
-.ab-avatar { width: 92px; height: 92px; border-radius: 50%; margin: 0 auto 14px; display: grid; place-items: center; font-family: "Playfair Display", Georgia, serif; font-size: 2.2rem; color: #fff; background: linear-gradient(135deg, var(--ab-green), var(--ab-navy)); }
-.ab-member:nth-child(2n) .ab-avatar { background: linear-gradient(135deg, var(--ab-gold), var(--ab-red)); }
-.ab-member h3 { font-size: 1.2rem; }
-.ab-member p { color: var(--ab-muted); font-size: .92rem; }
-.ab-team-note { margin-top: 22px; text-align: center; color: var(--ab-muted); font-size: .95rem; }
-
 /* CTA */
 .ab-cta { margin: 28px 0 70px; text-align: center; background: #fff; color: var(--ink); border-radius: var(--ab-radius); padding: 48px 24px; border: 1px solid rgba(15, 45, 61, .1); box-shadow: 0 6px 22px rgba(15, 45, 61, .06); }
 .ab-cta h2 { color: var(--ab-navy); font-size: 1.9rem; margin-bottom: 8px; }
@@ -464,9 +448,8 @@ body.modal-open { overflow: hidden; }
 .ab-cta a.ab-ghost:hover { background: var(--cream); border-color: var(--ab-navy); }
 
 /* ---------- Glassmorphism (trang Giới thiệu) ----------
-   Đặt SAU các rule gốc để ghi đè nền đặc; chỉ đổi nền/viền/bóng/blur, giữ nguyên kích thước & bố cục.
-   .glass-light / .glass-dark là class dùng lại được cho khối mới. */
-.glass-light, .ab-feature, .ab-cta {
+   Đặt SAU các rule gốc để ghi đè nền đặc; chỉ đổi nền/viền/bóng/blur, giữ nguyên kích thước & bố cục. */
+.ab-feature, .ab-cta {
   background: var(--glass-light-bg); border: 1px solid var(--glass-light-border); box-shadow: var(--glass-shadow);
   -webkit-backdrop-filter: blur(var(--glass-light-blur)) saturate(1.25); backdrop-filter: blur(var(--glass-light-blur)) saturate(1.25);
   --ab-muted: #1f2d34; /* chữ phụ đậm hơn một chút để đủ tương phản trên nền kính */
@@ -511,14 +494,7 @@ body.modal-open { overflow: hidden; }
   .ab-sec { padding: 28px 20px; }
   .ab-sec-bare { padding: 0; }
 }
-@media (max-width: 720px) {
-  .ab-team { grid-template-columns: repeat(2, 1fr); }
-  .ab-member, .ab-member:nth-child(4), .ab-member:nth-child(5) { grid-column: auto; }
-  .ab-member:nth-child(5) { grid-column: 1 / -1; width: calc(50% - 11px); justify-self: center; }
-}
 @media (max-width: 560px) {
-  .ab-team { grid-template-columns: 1fr; }
-  .ab-member:nth-child(5) { width: auto; }
   .ab-wrap { padding: 0 16px; }
   .ab-hero { padding: 110px 16px 40px; }
   .ab-sec { padding: 24px 16px; }
