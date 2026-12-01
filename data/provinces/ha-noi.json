@@ -391,36 +391,9 @@
         "originUnitIds": [
           "ha-noi"
         ]
-      },
-      {
-        "id": "gom-bat-trang",
-        "name": "Gốm sứ Bát Tràng",
-        "category": "Sản phẩm thủ công địa phương; nghề truyền thống",
-        "originArea": "Làng Bát Tràng, nay thuộc xã Bát Tràng, Hà Nội",
-        "currentProvinceId": "ha-noi",
-        "image": {
-          "file": "assets/images/Hà Nội/destinations/su-bat-trang.jpg",
-          "alt": "Gốm sứ Bát Tràng.",
-          "permissionStatus": "verified"
-        },
-        "origin": "Làng gốm Bát Tràng hình thành khoảng thế kỷ XIV–XV; nguồn thành phố mô tả các dòng họ làm gốm di cư đến vùng Bạch Thổ phường, nay là xã Bát Tràng.",
-        "ingredients": [
-          "Đất sét; nguồn địa phương nhấn mạnh nguồn đất sét trắng trong lịch sử hình thành làng nghề"
-        ],
-        "preparation": "Quy trình chi tiết theo từng dòng sản phẩm cần được chuẩn hóa từ hồ sơ nghề và nghệ nhân; không áp một quy trình duy nhất cho toàn bộ gốm Bát Tràng.",
-        "characteristics": "Đa dạng sản phẩm gia dụng, trang trí và mỹ nghệ; đặc trưng bởi kỹ thuật thủ công và thẩm mỹ được trao truyền qua nhiều thế hệ.",
-        "culturalContext": "Nghề gốm là một trụ cột trong sinh kế, bản sắc làng nghề và hoạt động du lịch trải nghiệm tại xã Bát Tràng.",
-        "recognition": "Nghề gốm Bát Tràng được ghi danh là di sản văn hóa phi vật thể quốc gia; làng nghề được công nhận thành viên Mạng lưới các thành phố thủ công sáng tạo thế giới năm 2024.",
-        "sourceIds": [
-          "src-014",
-          "src-018",
-          "src-019"
-        ],
-        "originUnitIds": [
-          "ha-noi"
-        ]
       }
     ],
+    
     "culture": {
       "communities": [],
       "customs": [],

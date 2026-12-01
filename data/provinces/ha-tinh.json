@@ -246,7 +246,7 @@
         "originArea": "Hà Tĩnh – vùng Hương Sơn.",
         "currentProvinceId": "ha-tinh",
         "image": {
-          "file": "assets/images/Hà Tĩnh/province/Ha-Tinh.jpg",
+          "file": "assets/images/Hà Tĩnh/specialties/Nhung-Huou_Huong-Son.jpg",
           "alt": "Nhung hươu Hương Sơn.",
           "permissionStatus": "verified"
         },
@@ -300,7 +300,7 @@
         "originArea": "Hà Tĩnh – vùng Hương Sơn.",
         "currentProvinceId": "ha-tinh",
         "image": {
-          "file": null,
+          "file": "assets/images/Hà Tĩnh/specialties/Cam-Bu-Huong-Son.jpg",
           "alt": "Cam bù Hương Sơn.",
           "permissionStatus": "unverified"
         },
